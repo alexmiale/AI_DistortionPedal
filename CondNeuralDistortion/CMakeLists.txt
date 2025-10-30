@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.15)
 project(CondNeuralDistortion VERSION 0.0.1) 
 
-add_subdirectory(../../../JUCE ./JUCE)
-add_subdirectory(../RTNeural/RTNeural ./RTNeural)
+add_subdirectory(../../../JUCE ./JUCE) # change to your JUCE path
+add_subdirectory(../../../RTNeural/RTNeural ./RTNeural) # change to your RTNeural path
 
 
 juce_add_plugin(CondNeuralDistortion
