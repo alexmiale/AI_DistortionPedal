@@ -1,0 +1,10 @@
+^C:\USERS\MIALE.A\DOCUMENTS\NORTHEASTERN\RESEARCH\CONDNEURALDISTORTION\BUILD\CMAKEFILES\ADEABFBA07EE3CB760D08EE84A7AE028\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/miale.a/Documents/Northeastern/Research/CondNeuralDistortion -BC:/Users/miale.a/Documents/Northeastern/Research/CondNeuralDistortion/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/miale.a/Documents/Northeastern/Research/CondNeuralDistortion/build/CondNeuralDistortion.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

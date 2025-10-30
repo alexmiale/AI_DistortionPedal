@@ -1,0 +1,48 @@
+cmake_minimum_required(VERSION 3.15)
+project(NeuralDistortionv2 VERSION 0.0.1) 
+
+add_subdirectory(../../../JUCE ./JUCE)
+add_subdirectory(../RTNeural/RTNeural ./RTNeural)
+
+
+juce_add_plugin(NeuralDistortionv2
+	COMPANY_NAME MialeAlex
+	IS_SYNTH FALSE
+	NEEDS_MIDI_INPUT FALSE
+	IS_MIDI_EFFECT FALSE
+	NEEDS_MIDI_OUTPUT FALSE
+	COPY_PLUGIN_AFTER_BUILD FALSE
+	PLUGIN_MANUFACTURER_CODE TRUE 
+	PLUGIN_CODE Abc5 # should change for each plugin
+	FORMATS AU VST3
+	# should change for each plugin
+	PRODUCT_NAME "NeuralDistortionv2")
+
+juce_generate_juce_header(NeuralDistortionv2)
+
+target_sources(NeuralDistortionv2
+	PRIVATE 
+	Source/PluginEditor.cpp 
+	Source/PluginProcessor.cpp)
+
+target_compile_definitions(NeuralDistortionv2
+	PUBLIC 
+		JUCE_ALSA=1
+		JUCE_DIRECTSOUND=1
+		JUCE_DISABLE_CAUTIOUS_PARAMETER_ID_CHECKING=1
+		JUCE_USE_OGGVORBIS=1
+		JUCE_WEB_BROWSER=0
+		JUCE_USE_CURL=0
+		JUCE_VST3_CAN_REPLACE_VST2=0)
+
+target_include_directories(NeuralDistortionv2 PRIVATE ../RTNeural/RTNeural)
+
+
+target_link_libraries(NeuralDistortionv2
+	PRIVATE
+		juce::juce_audio_utils
+	PUBLIC
+		juce::juce_recommended_config_flags
+		juce::juce_recommended_lto_flags
+		juce::juce_recommended_warning_flags
+		RTNeural)

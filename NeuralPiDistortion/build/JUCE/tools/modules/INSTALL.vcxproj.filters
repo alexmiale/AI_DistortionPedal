@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\miale.a\Documents\Northeastern\Research\NeuralPiDistortion\build\JUCE\tools\CMakeFiles\0ae6c5b48996860755fc95ffd9995b9c\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{A093F213-FDEB-33AC-BACA-A399EAE02E3E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

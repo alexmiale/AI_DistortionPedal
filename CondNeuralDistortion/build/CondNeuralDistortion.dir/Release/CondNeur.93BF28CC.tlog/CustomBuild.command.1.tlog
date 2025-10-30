@@ -1,0 +1,20 @@
+^C:\USERS\MIALE.A\DOCUMENTS\NORTHEASTERN\RESEARCH\CONDNEURALDISTORTION\BUILD\CMAKEFILES\01E39561D887AEFD4CECA7141E0F3053\JUCEHEADER.H.RULE
+setlocal
+JUCE\tools\extras\Build\juceaide\juceaide_artefacts\Custom\juceaide.exe header C:/Users/miale.a/Documents/Northeastern/Research/CondNeuralDistortion/build/CondNeuralDistortion_artefacts/JuceLibraryCode/Release/Defs.txt C:/Users/miale.a/Documents/Northeastern/Research/CondNeuralDistortion/build/CondNeuralDistortion_artefacts/JuceLibraryCode/JuceHeader.h
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\MIALE.A\DOCUMENTS\NORTHEASTERN\RESEARCH\CONDNEURALDISTORTION\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/miale.a/Documents/Northeastern/Research/CondNeuralDistortion -BC:/Users/miale.a/Documents/Northeastern/Research/CondNeuralDistortion/build --check-stamp-file C:/Users/miale.a/Documents/Northeastern/Research/CondNeuralDistortion/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

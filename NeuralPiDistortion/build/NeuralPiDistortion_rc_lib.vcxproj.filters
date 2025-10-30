@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\miale.a\Documents\Northeastern\Research\NeuralPiDistortion\build\CMakeFiles\df6abc390b949ee0ca71c4f0318d3cd3\NeuralPiDistortion_resources.rc.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\miale.a\Documents\Northeastern\Research\NeuralPiDistortion\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="C:\Users\miale.a\Documents\Northeastern\Research\NeuralPiDistortion\build\NeuralPiDistortion_artefacts\JuceLibraryCode\NeuralPiDistortion_resources.rc">
+      <Filter>Source Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{C30AA90B-7522-3A9F-A0B7-DD2728FBBC46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{0A6C4AD0-2F13-3939-8BDA-3655D76F1516}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

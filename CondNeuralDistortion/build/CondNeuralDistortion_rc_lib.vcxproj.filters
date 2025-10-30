@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\miale.a\Documents\Northeastern\Research\CondNeuralDistortion\build\CMakeFiles\01e39561d887aefd4ceca7141e0f3053\CondNeuralDistortion_resources.rc.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\miale.a\Documents\Northeastern\Research\CondNeuralDistortion\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="C:\Users\miale.a\Documents\Northeastern\Research\CondNeuralDistortion\build\CondNeuralDistortion_artefacts\JuceLibraryCode\CondNeuralDistortion_resources.rc">
+      <Filter>Source Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{2CA55B4B-27E7-38D1-ACA3-A022FD998EA3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{F371BAFB-D601-3C5F-B904-F4C2488AB328}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
