@@ -14,7 +14,7 @@
 //==============================================================================
 NeuralDistortionv1Processor::NeuralDistortionv1Processor()
      : AudioProcessor (BusesProperties()
-                    .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
+                    .withInput  ("Input",  juce::AudioChannelSet::mono(), true)
                     .withOutput ("Output", juce::AudioChannelSet::stereo(), true)
                        )
 
@@ -94,7 +94,7 @@ RT_LSTM model;
 
 void NeuralDistortionv1Processor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
-    auto modelFilePath = "C:/Users/miale.a/Documents/Northeastern/Research/models/TS9.json";
+    auto modelFilePath = "C:/Users/miale.a/Documents/GitHub/AI_DistortionPedal/models/TS9.json";
     model.load_json(modelFilePath);
     model.reset();
 }
@@ -137,9 +137,9 @@ void NeuralDistortionv1Processor::sliderValueChanged(juce::Slider* slider) {
 
 void NeuralDistortionv1Processor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midiMessages)
 {
-    juce::ScopedNoDenormals noDenormals;
-    auto totalNumInputChannels  = getTotalNumInputChannels();
-    auto totalNumOutputChannels = getTotalNumOutputChannels();
+    // juce::ScopedNoDenormals noDenormals;
+    // auto totalNumInputChannels  = getTotalNumInputChannels();
+    // auto totalNumOutputChannels = getTotalNumOutputChannels();
 
     // In case we have more outputs than inputs, this code clears any output
     // channels that didn't contain input data, (because these aren't
@@ -147,8 +147,8 @@ void NeuralDistortionv1Processor::processBlock (juce::AudioBuffer<float>& buffer
     // This is here to avoid people getting screaming feedback
     // when they first compile a plugin, but obviously you don't need to keep
     // this code if your algorithm always overwrites all the output channels.
-    for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i)
-        buffer.clear (i, 0, buffer.getNumSamples());
+    // for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i)
+        // buffer.clear (i, 0, buffer.getNumSamples());
 
     // This is the place where you'd normally do the guts of your plugin's
     // audio processing...
@@ -156,15 +156,15 @@ void NeuralDistortionv1Processor::processBlock (juce::AudioBuffer<float>& buffer
     // the samples and the outer loop is handling the channels.
     // Alternatively, you can process the samples with the channels
     // interleaved by keeping the same state.
-    for (int channel = 0; channel < totalNumInputChannels; ++channel)
-    {
-        auto* channelInputData = buffer.getReadPointer(channel);
-        auto* channelOutputData = buffer.getWritePointer(channel);
+    auto* channelInputData = buffer.getReadPointer(0);
+    auto* channelOutputData = buffer.getWritePointer(0);
 
-
-        model.process(channelInputData, param, channelOutputData, buffer.getNumSamples());
-
+    model.process(channelInputData, param, channelOutputData, buffer.getNumSamples());
         // ..do something to the data...
+
+    // add to other output channel
+    for (int ch = 1; ch < buffer.getNumChannels(); ch++) {
+        buffer.copyFrom(ch, 0, buffer, 0, 0, buffer.getNumSamples());
     }
 }
 
