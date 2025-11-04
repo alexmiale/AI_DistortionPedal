@@ -13,3 +13,5 @@ AI is increasingly prominent in music production, with ML tools offering unprece
 [4] https://www.native-instruments.com/en/products/komplete/guitar/guitar-rig-7-pro/
 
 The current project is attempting to implement an AI-based version of the TS9 distortion pedal. The model was trained using Automated-GuitarAmpModelling (https://github.com/Alec-Wright/Automated-GuitarAmpModelling/tree/main). The model is loaded and processed using RTNeural (https://github.com/jatinchowdhury18/RTNeural/tree/main) and an adaptation of NeuralPi (https://github.com/GuitarML/NeuralPi). The audio effect is being tested on a JUCE audio plugin.
+
+Build files have been ignored due to their size and system dependence. Please change the CMakeLists.txt to match your path to RTNeural and JUCE, then build using CMake.
